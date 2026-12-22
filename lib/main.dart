@@ -8,13 +8,68 @@ class App extends StatelessWidget {
   const App({super.key});
 
   @override
+    @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: "Gym Log",
-      home: Scaffold(
-        appBar: AppBar(title: const Text("Gym Log")),
-        body: const Center(child: Text("welcome to your gym log!")),
+    return const MaterialApp(
+      title: 'Gym Log',
+      home: ExerciseScreen(maxSets: 5),
+    );
+  }
+  }
+
+
+class ExerciseScreen extends StatefulWidget {
+  final int maxSets;
+
+  const ExerciseScreen({super.key, this.maxSets = 10});
+
+  @override
+  State<ExerciseScreen> createState() => _ExerciseScreenState();
+}
+
+class _ExerciseScreenState extends State<ExerciseScreen> {
+  int _sets = 0;
+
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Gym Log')),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SetDisplay(_sets, 'Bench Press'),
+            const SizedBox(height: 16),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  onPressed: () {},
+                  child: const Text("Remove set"),
+                ),
+                const SizedBox(width: 16),
+                ElevatedButton(
+                  onPressed: () {},
+                  child: const Text('Add Set'),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
+  }
+}
+
+class SetDisplay extends StatelessWidget {
+  final int sets;
+  final String exerciseName;
+
+  const SetDisplay(this.sets, this.exerciseName, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text('$exerciseName: $sets set(s) ${"💪" * sets}');
   }
 }
