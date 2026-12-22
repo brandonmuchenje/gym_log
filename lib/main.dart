@@ -8,15 +8,14 @@ class App extends StatelessWidget {
   const App({super.key});
 
   @override
-    @override
+  @override
   Widget build(BuildContext context) {
     return const MaterialApp(
       title: 'Gym Log',
       home: ExerciseScreen(maxSets: 5),
     );
   }
-  }
-
+}
 
 class ExerciseScreen extends StatefulWidget {
   final int maxSets;
@@ -30,6 +29,16 @@ class ExerciseScreen extends StatefulWidget {
 class _ExerciseScreenState extends State<ExerciseScreen> {
   int _sets = 0;
 
+  void _addSet() {
+    if (_sets < widget.maxSets) {
+      setState(() => _sets++);
+    }
+  }
+   void _removeSet() {
+    if (_sets > 0) {
+      setState(() => _sets--);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,14 +54,13 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: _removeSet,
                   child: const Text("Remove set"),
                 ),
                 const SizedBox(width: 16),
                 ElevatedButton(
-                  onPressed: () {},
-                  child: const Text('Add Set'),
-                ),
+                  onPressed: _addSet, 
+                  child: const Text('Add Set')),
               ],
             ),
           ],
